@@ -1,0 +1,26 @@
+{
+  "dialect": "sarawak",
+  "verified": false,
+  "note": "Placeholder entries. Replace with the Lead Reviewer's Spelling Guide before launch.",
+  "entries": [
+    { "standard": "saya", "dialect": "kamek" },
+    { "standard": "awak", "dialect": "kitak" },
+    { "standard": "kamu", "dialect": "kitak" },
+    { "standard": "mereka", "dialect": "sidak" },
+    { "standard": "tidak", "dialect": "sik" },
+    { "standard": "tak", "dialect": "sik" },
+    { "standard": "ya", "dialect": "auk" },
+    { "standard": "mahu", "dialect": "maok" },
+    { "standard": "nak", "dialect": "maok" },
+    { "standard": "tahu", "dialect": "tauk" },
+    { "standard": "buat", "dialect": "polah" },
+    { "standard": "tengok", "dialect": "meda" },
+    { "standard": "sini", "dialect": "sitok" },
+    { "standard": "sana", "dialect": "sinun" },
+    { "standard": "mana", "dialect": "sine" },
+    { "standard": "ini", "dialect": "tok" },
+    { "standard": "kenapa", "dialect": "kenak" },
+    { "standard": "sangat", "dialect": "gilak" },
+    { "standard": "sedap", "dialect": "nyaman" }
+  ]
+}

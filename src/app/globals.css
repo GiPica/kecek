@@ -1,26 +1,323 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Each dialect retints the whole page: Kelantan takes nasi kerabu blue and turmeric,
+   Sarawak takes the red, yellow and pandan green of kek lapis. */
+.page {
+  --bg: #e7ebff;
+  --ink: #16195a;
+  --accent: #2e46d6;
+  --pop: #f2b705;
+  --card: #ffffff;
+  --muted: #565a8c;
+  --layers: repeating-linear-gradient(
+    to bottom,
+    var(--accent) 0 6px,
+    var(--pop) 6px 12px,
+    var(--ink) 12px 18px
+  );
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.page[data-dialect="sarawak"] {
+  --bg: #ffeff1;
+  --ink: #43111c;
+  --accent: #c8243f;
+  --pop: #f6c744;
+  --muted: #84505b;
+  --layers: repeating-linear-gradient(
+    to bottom,
+    #c8243f 0 6px,
+    #f6c744 6px 12px,
+    #3e9b4f 12px 18px
+  );
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  transition: background-color 400ms ease, color 400ms ease;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1rem, 4vw, 2.5rem);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.lang {
+  display: flex;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lang button {
+  padding: 0.35rem 0.8rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.lang button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.main {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem) 3rem;
+  flex: 1;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  max-width: 12ch;
+}
+
+.sub {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 40ch;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 1rem;
+  background: transparent;
+  text-align: left;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.tab:hover {
+  background: color-mix(in srgb, var(--card) 60%, transparent);
+}
+
+.tab[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+.tab-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.tab-sample {
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+.panel,
+.output {
+  margin-top: 1.25rem;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+}
+
+.field-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+textarea {
+  width: 100%;
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  resize: vertical;
+  background: transparent;
+  outline: none;
+}
+
+/* The panel's focus ring already shows focus for the textarea. */
+textarea:focus-visible {
+  outline: none;
+}
+
+textarea::placeholder {
+  color: color-mix(in srgb, var(--muted) 60%, transparent);
+}
+
+.panel:focus-within {
+  box-shadow: 0 0 0 3px var(--pop);
+}
+
+.panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.hint {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.go {
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.go:hover:not(:disabled) {
+  background: var(--accent);
+  color: #fff;
+}
+
+.go:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* The output card is a slice of layered cake: stripes along its top edge. */
+.output {
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(1.25rem + 18px);
+  min-height: 9rem;
+}
+
+.layers {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 18px;
+  background: var(--layers);
+  border-bottom: 2px solid var(--ink);
+}
+
+.output-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.copy {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.translation {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.15;
+  color: var(--accent);
+}
+
+.changes-title {
+  margin-top: 1.5rem;
+}
+
+.changes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.changes li {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pop) 35%, var(--card));
+  font-size: 0.9375rem;
+}
+
+.changes .from {
+  color: var(--muted);
+}
+
+.changes .to {
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.error {
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.footer {
+  padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 2rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pop);
+  outline-offset: 2px;
+}
+
+@media (max-width: 30rem) {
+  .shortcut {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .tab {
+    transition: none;
+  }
+  .tab[aria-checked="true"] {
+    transform: none;
+  }
 }

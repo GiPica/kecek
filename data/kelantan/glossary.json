@@ -1,0 +1,29 @@
+{
+  "dialect": "kelantan",
+  "verified": false,
+  "note": "Placeholder entries. Replace with the Lead Reviewer's Spelling Guide before launch.",
+  "entries": [
+    { "standard": "saya", "dialect": "ambo" },
+    { "standard": "awak", "dialect": "demo" },
+    { "standard": "kamu", "dialect": "demo" },
+    { "standard": "apa", "dialect": "gapo" },
+    { "standard": "tidak", "dialect": "tok" },
+    { "standard": "tak", "dialect": "tok" },
+    { "standard": "mahu", "dialect": "nok" },
+    { "standard": "nak", "dialect": "nok" },
+    { "standard": "makan", "dialect": "make" },
+    { "standard": "jalan", "dialect": "jale" },
+    { "standard": "ikan", "dialect": "ike" },
+    { "standard": "ayam", "dialect": "ayae" },
+    { "standard": "bagaimana", "dialect": "guano" },
+    { "standard": "kenapa", "dialect": "bakpo" },
+    { "standard": "mana", "dialect": "mano" },
+    { "standard": "sekarang", "dialect": "loni" },
+    { "standard": "duit", "dialect": "pitih" },
+    { "standard": "pergi", "dialect": "gi" },
+    { "standard": "datang", "dialect": "mari" },
+    { "standard": "rumah", "dialect": "rumoh" },
+    { "standard": "sudah", "dialect": "doh" },
+    { "standard": "banyak", "dialect": "banyok" }
+  ]
+}
