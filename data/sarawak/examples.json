@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "dialect": "sarawak",
+  "verified": false,
+  "note": "Placeholder Example Pairs. Never copy these into the Test Set.",
+  "pairs": [
+    { "standard": "Awak nak pergi mana?", "dialect": "Kitak maok pergi sine?" },
+    { "standard": "Saya tak tahu.", "dialect": "Kamek sik tauk." },
+    { "standard": "Makanan ini sangat sedap.", "dialect": "Makanan tok nyaman gilak." }
+  ]
+}

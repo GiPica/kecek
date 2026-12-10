@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "project": {
+    "name": "kecek",
+    "productType": "translator web app",
+    "stack": [
+      "nextjs",
+      "react",
+      "tailwind-v4"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/app/globals.css"
+    ],
+    "components": [],
+    "assets": [],
+    "instructions": [
+      "AGENTS.md"
+    ]
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "--color-loom-ground": {
+        "value": "#f5efe3",
+        "source": "src/app/globals.css"
+      },
+      "--color-loom-surface": {
+        "value": "#fffcf6",
+        "source": "src/app/globals.css"
+      },
+      "--color-loom-ink": {
+        "value": "#221b16",
+        "source": "src/app/globals.css"
+      },
+      "--color-loom-muted": {
+        "value": "#67594c",
+        "source": "src/app/globals.css"
+      },
+      "--color-loom-line": {
+        "value": "#e2d7c5",
+        "source": "src/app/globals.css"
+      },
+      "--color-loom-kelantan": {
+        "value": "#8c1d2f",
+        "source": "src/app/globals.css"
+      },
+      "--color-loom-sarawak": {
+        "value": "#1d5a48",
+        "source": "src/app/globals.css"
+      },
+      "--color-kopi-ground": {
+        "value": "#17120f",
+        "source": "src/app/globals.css"
+      },
+      "--color-kopi-surface": {
+        "value": "#221b17",
+        "source": "src/app/globals.css"
+      },
+      "--color-kopi-raised": {
+        "value": "#2e2520",
+        "source": "src/app/globals.css"
+      },
+      "--color-kopi-ink": {
+        "value": "#f3e9da",
+        "source": "src/app/globals.css"
+      },
+      "--color-kopi-muted": {
+        "value": "#b9a891",
+        "source": "src/app/globals.css"
+      },
+      "--color-kopi-line": {
+        "value": "#3e322a",
+        "source": "src/app/globals.css"
+      },
+      "--color-kopi-kelantan": {
+        "value": "#e3a93f",
+        "source": "src/app/globals.css"
+      },
+      "--color-kopi-sarawak": {
+        "value": "#7dc6a6",
+        "source": "src/app/globals.css"
+      },
+      "--color-pelikat-ground": {
+        "value": "#f7f3ec",
+        "source": "src/app/globals.css"
+      },
+      "--color-pelikat-surface": {
+        "value": "#fffdf9",
+        "source": "src/app/globals.css"
+      },
+      "--color-pelikat-ink": {
+        "value": "#16130f",
+        "source": "src/app/globals.css"
+      },
+      "--color-pelikat-muted": {
+        "value": "#5e5850",
+        "source": "src/app/globals.css"
+      },
+      "--color-pelikat-line": {
+        "value": "#e2dbcf",
+        "source": "src/app/globals.css"
+      },
+      "--color-pelikat-kelantan": {
+        "value": "#a3182b",
+        "source": "src/app/globals.css"
+      },
+      "--color-pelikat-sarawak": {
+        "value": "#0c5a86",
+        "source": "src/app/globals.css"
+      },
+      "--color-pelikat-check": {
+        "value": "#f2c14e",
+        "source": "src/app/globals.css"
+      },
+      "--color-songket-gold": {
+        "value": "#e0aa45",
+        "source": "src/app/globals.css"
+      },
+      "--k-muted": {
+        "value": "var(--color-loom-muted)",
+        "source": "src/app/globals.css"
+      },
+      "--accent": {
+        "value": "var(--k-sar)",
+        "source": "src/app/globals.css"
+      }
+    },
+    "typography": {
+      "--text-xs": {
+        "value": "12px",
+        "source": "src/app/globals.css"
+      },
+      "--text-sm": {
+        "value": "14px",
+        "source": "src/app/globals.css"
+      },
+      "--text-base": {
+        "value": "16px",
+        "source": "src/app/globals.css"
+      },
+      "--text-lg": {
+        "value": "19px",
+        "source": "src/app/globals.css"
+      },
+      "--text-xl": {
+        "value": "24px",
+        "source": "src/app/globals.css"
+      },
+      "--text-2xl": {
+        "value": "32px",
+        "source": "src/app/globals.css"
+      },
+      "--text-3xl": {
+        "value": "44px",
+        "source": "src/app/globals.css"
+      },
+      "--text-4xl": {
+        "value": "60px",
+        "source": "src/app/globals.css"
+      },
+      "--text-5xl": {
+        "value": "76px",
+        "source": "src/app/globals.css"
+      },
+      "--k-font-display": {
+        "value": "var(--font-plex-mono), monospace",
+        "source": "src/app/globals.css"
+      },
+      "--k-font-mono": {
+        "value": "var(--font-plex-mono), monospace",
+        "source": "src/app/globals.css"
+      },
+      "--k-font-sample": {
+        "value": "var(--font-plex-mono), monospace",
+        "source": "src/app/globals.css"
+      },
+      "--k-font-chip": {
+        "value": "var(--font-plex-mono), monospace",
+        "source": "src/app/globals.css"
+      }
+    },
+    "spacing": {
+      "--spacing-2": {
+        "value": "8px",
+        "source": "src/app/globals.css"
+      },
+      "--spacing-3": {
+        "value": "12px",
+        "source": "src/app/globals.css"
+      },
+      "--spacing-4": {
+        "value": "16px",
+        "source": "src/app/globals.css"
+      },
+      "--spacing-6": {
+        "value": "24px",
+        "source": "src/app/globals.css"
+      }
+    },
+    "radius": {
+      "--radius-xs": {
+        "value": "4px",
+        "source": "src/app/globals.css"
+      },
+      "--radius-sm": {
+        "value": "8px",
+        "source": "src/app/globals.css"
+      },
+      "--radius-md": {
+        "value": "14px",
+        "source": "src/app/globals.css"
+      },
+      "--radius-lg": {
+        "value": "22px",
+        "source": "src/app/globals.css"
+      },
+      "--radius-pill": {
+        "value": "999px",
+        "source": "src/app/globals.css"
+      },
+      "--k-radius-ctl": {
+        "value": "var(--radius-sm)",
+        "source": "src/app/globals.css"
+      },
+      "--k-radius-card": {
+        "value": "var(--radius-sm)",
+        "source": "src/app/globals.css"
+      },
+      "--k-radius-tab": {
+        "value": "var(--radius-sm)",
+        "source": "src/app/globals.css"
+      },
+      "--k-radius-field": {
+        "value": "var(--radius-sm)",
+        "source": "src/app/globals.css"
+      },
+      "--k-radius-chip": {
+        "value": "var(--radius-xs)",
+        "source": "src/app/globals.css"
+      }
+    },
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    {
+      "date": "2026-12-09",
+      "decision": "Sebelah (split translator) chosen as the layout",
+      "why": "Input left and dialect right in one panel, with changed words underlined in the result; familiar translator pattern, fastest path on desktop",
+      "rejected": [
+        "Borak (chat thread)",
+        "Sorot (highlighted sentence)"
+      ],
+      "references": [
+        "21st Translation Widget #39127"
+      ],
+      "notes": "Pelikat, Kopitiam and Kamus stay as colour themes in Settings"
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "design.colorMode:light",
+      "source": "src/app/globals.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/app/globals.css"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    },
+    {
+      "fact": "project.stack:nextjs",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-09T09:00:17.925Z"
+}
