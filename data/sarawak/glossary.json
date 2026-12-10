@@ -1,7 +1,9 @@
 {
+  "enabled": true,
   "dialect": "sarawak",
   "verified": false,
   "note": "Placeholder entries. Replace with the Lead Reviewer's Spelling Guide before launch.",
+  "spelling": ["Final -ur becomes -or: dapur → dapor, tidur → tidor, telur → telor."],
   "entries": [
     { "standard": "saya", "dialect": "kamek" },
     { "standard": "awak", "dialect": "kitak" },
@@ -13,7 +15,7 @@
     { "standard": "mahu", "dialect": "maok" },
     { "standard": "nak", "dialect": "maok" },
     { "standard": "tahu", "dialect": "tauk" },
-    { "standard": "buat", "dialect": "polah" },
+    { "standard": "buat", "dialect": "polah", "note": "only when buat means do or make something; keep buat in buat-buat (pretend) and in formal subjects like government or law" },
     { "standard": "tengok", "dialect": "meda" },
     { "standard": "sini", "dialect": "sitok" },
     { "standard": "sana", "dialect": "sinun" },

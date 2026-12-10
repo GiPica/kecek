@@ -1,4 +1,5 @@
 {
+  "enabled": true,
   "dialect": "sarawak",
   "verified": false,
   "note": "Placeholder Example Pairs. Never copy these into the Test Set.",

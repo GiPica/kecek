@@ -1,10 +1,12 @@
 {
+  "enabled": true,
   "dialect": "kelantan",
   "verified": false,
   "note": "Placeholder Example Pairs. Never copy these into the Test Set.",
   "pairs": [
     { "standard": "Awak nak pergi mana?", "dialect": "Demo nok gi mano?" },
     { "standard": "Saya tak tahu nak makan apa.", "dialect": "Ambo tok tahu nok make gapo." },
-    { "standard": "Kenapa awak tak datang semalam?", "dialect": "Bakpo demo tok mari semalam?" }
+    { "standard": "Kenapa awak tak datang semalam?", "dialect": "Bakpo demo tok mari semalam?" },
+    { "standard": "Saya sudah makan.", "dialect": "Ambo make doh." }
   ]
 }
