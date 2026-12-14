@@ -49,6 +49,7 @@
 /* Appearances: one Sebelah layout, three palettes. Pelikat is the default. */
 html {
   --k-bg: var(--color-pelikat-ground);
+  --k-field: var(--k-bg);
   --k-surface: var(--color-pelikat-surface);
   --k-ink: var(--color-pelikat-ink);
   --k-muted: var(--color-pelikat-muted);
@@ -68,6 +69,7 @@ html {
 
 html[data-appearance="kopitiam"] {
   --k-bg: var(--color-kopi-ground);
+  --k-field: var(--color-kopi-raised);
   --k-surface: var(--color-kopi-surface);
   --k-ink: var(--color-kopi-ink);
   --k-muted: var(--color-kopi-muted);
@@ -509,6 +511,230 @@ button {
   border-color: var(--accent);
 }
 
+.acts {
+  display: flex;
+  gap: 8px;
+}
+
+.acts .quiet {
+  justify-content: center;
+}
+
+.quiet.plain {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quiet.plain:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Feedback page */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  color: var(--accent);
+}
+
+.back .arr {
+  rotate: 180deg;
+}
+
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Focused from script for screen readers, not reachable by Tab. */
+.fb-title:focus-visible {
+  outline: none;
+}
+
+.fb {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.fb-source {
+  min-width: 0;
+  padding: 24px;
+  background: color-mix(in srgb, var(--accent) 4%, var(--k-surface));
+}
+
+.fb-label {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.fb-text {
+  margin-top: 8px;
+  font-size: var(--text-xl);
+  color: var(--k-muted);
+  overflow-wrap: anywhere;
+}
+
+.fb-dialect {
+  margin: 24px 0 8px;
+  padding-top: 24px;
+  border-top: 1.5px solid var(--k-line);
+  color: var(--accent);
+}
+
+.fb-form {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  border-left: 1.5px solid var(--k-line);
+}
+
+.rates,
+.chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.rate,
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-size: var(--text-sm);
+  border: 1.5px solid var(--k-line);
+  border-radius: var(--k-radius);
+}
+
+.rate {
+  min-height: 64px;
+  padding: 4px;
+  font-weight: 650;
+}
+
+.rate svg {
+  flex: none;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 4px 8px;
+}
+
+.rate:hover,
+.chip:hover {
+  border-color: var(--accent);
+}
+
+.rate[aria-pressed="true"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--k-surface));
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.chip[aria-pressed="true"] {
+  font-weight: 700;
+  color: var(--k-on);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.fb-gap {
+  margin: 24px 0 8px;
+}
+
+.fix {
+  min-height: 80px;
+  padding: 12px;
+  font: inherit;
+  color: var(--k-ink);
+  background: var(--k-field);
+  border: 1.5px solid var(--k-line);
+  border-radius: var(--k-radius);
+  resize: vertical;
+}
+
+.fb-hint,
+.fb-error {
+  margin-top: 16px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.fb-error {
+  color: var(--accent);
+}
+
+.fb-note {
+  margin-top: 16px;
+  font-size: var(--text-sm);
+  color: var(--k-muted);
+}
+
+.fb-hint + .fb-note,
+.fb-error + .fb-note {
+  margin-top: 4px;
+}
+
+.fb-send {
+  margin-top: 12px;
+  min-height: 52px;
+}
+
+.sent {
+  max-width: 480px;
+  margin: 96px auto 0;
+  padding: 24px;
+  animation: fade-up 0.3s var(--ease-out) backwards;
+}
+
+.sent .tick {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--accent);
+  border: 2.5px solid var(--accent);
+  border-radius: 50%;
+  animation: pop 0.35s var(--ease-out) 0.08s backwards;
+}
+
+.sent .tick svg {
+  width: 26px;
+  height: 26px;
+  clip-path: inset(0);
+  animation: draw 0.35s var(--ease-out) 0.3s backwards;
+}
+
+/* The check writes itself from left to right once its ring has landed. */
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.sent h1 {
+  margin-top: 16px;
+  font-family: var(--k-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.2;
+  animation: fade-up 0.3s var(--ease-out) 0.16s backwards;
+}
+
+.sent .btn {
+  margin-top: 16px;
+  animation: fade-up 0.3s var(--ease-out) 0.22s backwards;
+}
+
 /* Output */
 .result {
   flex: 1;
@@ -931,6 +1157,52 @@ button {
 
   .quiet {
     min-height: 44px;
+  }
+
+  .pane-out .foot {
+    flex-wrap: wrap;
+  }
+
+  .acts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  /* Feedback stacks: the sentence pair shrinks to a header above the form. */
+  .fb {
+    grid-template-columns: 1fr;
+  }
+
+  .fb-source {
+    padding: 16px;
+    border-bottom: 1.5px solid var(--k-line);
+  }
+
+  .fb-source .fb-label,
+  .fb-source .changes,
+  .fb-source .none {
+    display: none;
+  }
+
+  .fb-text {
+    margin-top: 0;
+    font-size: 15px;
+  }
+
+  .fb-source .result {
+    margin-top: 8px;
+    font-size: var(--text-xl);
+  }
+
+  .fb-form {
+    padding: 16px;
+    border-left: 0;
+  }
+
+  /* The mono face is wide: at 14px "Sounds natural" wraps inside its half. */
+  [data-appearance="kamus"] .rate {
+    font-size: 13px;
   }
 
   .settings {

@@ -9,7 +9,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { markChanges, MAX_CHARS, type Dialect, type MarkedPart, type WordChange } from "@/lib/translate";
+import { markChanges, MAX_CHARS, type Dialect, type MarkedPart } from "@/lib/translate";
 import {
   APPEARANCES,
   DEFAULT_SETTINGS,
@@ -19,6 +19,7 @@ import {
   type Settings,
 } from "@/lib/settings";
 import { ArrowIcon, CheckIcon, GearIcon, InfoIcon, KecekMark, type MarkTone } from "./art";
+import { FeedbackPage, type Translated } from "./feedback";
 import { Motifs } from "./motifs";
 
 // How long typing must pause before an automatic re-translate (each one is a paid API call).
@@ -42,6 +43,7 @@ const COPY = {
     noChanges: "No words needed changing.",
     copy: "Copy",
     copied: "Copied",
+    feedback: "Give feedback",
     shortcut: "Ctrl + Enter",
     beta: "Native speakers are still checking the word lists, so some translations will be wrong.",
     settings: "Settings",
@@ -79,6 +81,7 @@ const COPY = {
     noChanges: "Tiada perkataan yang perlu diubah.",
     copy: "Salin",
     copied: "Disalin",
+    feedback: "Beri maklum balas",
     shortcut: "Ctrl + Enter",
     beta: "Penutur asli masih menyemak senarai perkataan, jadi sesetengah terjemahan mungkin salah.",
     settings: "Tetapan",
@@ -223,7 +226,9 @@ export default function Translator() {
   const dialect = picked ?? settings.dialect;
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<{ translation: string; changes: WordChange[] } | null>(null);
+  const [result, setResult] = useState<Translated | null>(null);
+  // The Translation being rated: a snapshot, so later typing cannot change what gets sent.
+  const [review, setReview] = useState<Translated | null>(null);
   const [error, setError] = useState<ErrorKey | null>(null);
   const [copied, setCopied] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -236,6 +241,18 @@ export default function Translator() {
     document.documentElement.dataset.appearance = appearance;
     document.documentElement.lang = lang === "bm" ? "ms" : "en";
   }, [appearance, lang]);
+
+  // Feedback gets its own history entry, so the phone's back button returns to the translator.
+  useEffect(() => {
+    const close = () => setReview(null);
+    window.addEventListener("popstate", close);
+    return () => window.removeEventListener("popstate", close);
+  }, []);
+
+  function openFeedback() {
+    window.history.pushState(null, "");
+    setReview(result);
+  }
 
   // Only the latest request may update the panel: a newer one aborts the one still in flight.
   async function translate(to: Dialect = dialect, input: string = text) {
@@ -260,7 +277,8 @@ export default function Translator() {
         signal: controller.signal,
       });
       const data = await res.json();
-      if (data.status === "ok") setResult({ translation: data.translation, changes: data.changes });
+      if (data.status === "ok")
+        setResult({ translation: data.translation, changes: data.changes, text: input.trim(), dialect: to });
       else {
         setResult(null);
         if (data.status === "english" || data.status === "3r") setError(data.status);
@@ -303,9 +321,39 @@ export default function Translator() {
   // A shown result stays up (dimmed) while its replacement loads, so the pane doesn't flicker as you type.
   const state = result ? "result" : loading ? "loading" : error ? "refusal" : "empty";
 
+  // The result and its Word Changes, shown in the translator and again on the feedback page.
+  const output = ({ translation, changes }: Translated) => (
+    <>
+      <p className="result" data-long={translation.length > 90}>
+        {revealWords(markChanges(translation, showChanges ? changes : []), t.was)}
+      </p>
+      {showChanges && (
+        <>
+          <h2 className="sr-only">{t.changes}</h2>
+          {changes.length ? (
+            <ul className="changes">
+              {changes.map((c, i) => (
+                <li key={i} style={{ "--i": i } as CSSProperties}>
+                  {c.from}
+                  <ArrowIcon />
+                  <span className="sr-only">{t.becomes}</span>
+                  <b>{c.to}</b>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="none">{t.noChanges}</p>
+          )}
+        </>
+      )}
+    </>
+  );
+
+  const shown = review?.dialect ?? dialect;
+
   return (
-    <div className="app" data-dialect={dialect}>
-      <Motifs dialect={dialect} />
+    <div className="app" data-dialect={shown}>
+      <Motifs dialect={shown} />
       <div className="top checks" aria-hidden="true" />
       <header className="header">
         <span className="logo" role="img" aria-label="kecek">
@@ -325,7 +373,23 @@ export default function Translator() {
         </button>
       </header>
 
-      <main className="main">
+      {review && (
+        <FeedbackPage
+          lang={lang}
+          item={review}
+          dialectName={DIALECTS.find((d) => d.id === review.dialect)!.name}
+          output={output(review)}
+          onBack={() => window.history.back()}
+          onAnother={() => {
+            setText("");
+            setResult(null);
+            window.history.back();
+          }}
+        />
+      )}
+
+      {/* hidden, not unmounted, so the sentence and result are still there on the way back */}
+      <main className="main" hidden={!!review}>
         <h1 className="headline">{t.headline}</h1>
         <p className="sub">{t.sub}</p>
 
@@ -396,28 +460,7 @@ export default function Translator() {
             <section className="pane pane-out" data-state={state} aria-live="polite" aria-busy={loading}>
               {result ? (
                 <>
-                  <p className="result" data-long={result.translation.length > 90}>
-                    {revealWords(markChanges(result.translation, showChanges ? result.changes : []), t.was)}
-                  </p>
-                  {showChanges && (
-                    <>
-                      <h2 className="sr-only">{t.changes}</h2>
-                      {result.changes.length ? (
-                        <ul className="changes">
-                          {result.changes.map((c, i) => (
-                            <li key={i} style={{ "--i": i } as CSSProperties}>
-                              {c.from}
-                              <ArrowIcon />
-                              <span className="sr-only">{t.becomes}</span>
-                              <b>{c.to}</b>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="none">{t.noChanges}</p>
-                      )}
-                    </>
-                  )}
+                  {output(result)}
                   <div className="foot">
                     <span className="legend">
                       {showChanges && result.changes.length > 0 && (
@@ -427,13 +470,18 @@ export default function Translator() {
                         </>
                       )}
                     </span>
-                    <button type="button" className="quiet" onClick={copy}>
-                      {/* keyed so each label swap remounts and pops in */}
-                      <span key={String(copied)} className="pop">
-                        {copied && <CheckIcon />}
-                        {copied ? t.copied : t.copy}
-                      </span>
-                    </button>
+                    <span className="acts">
+                      <button type="button" className="quiet plain" onClick={openFeedback}>
+                        {t.feedback}
+                      </button>
+                      <button type="button" className="quiet" onClick={copy}>
+                        {/* keyed so each label swap remounts and pops in */}
+                        <span key={String(copied)} className="pop">
+                          {copied && <CheckIcon />}
+                          {copied ? t.copied : t.copy}
+                        </span>
+                      </button>
+                    </span>
                   </div>
                 </>
               ) : (

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildMessages, diffWords, findGlossaryTerms, markChanges, mockReply, parseModelOutput, validateInput, MAX_CHARS } from "../src/lib/translate.ts";
+import { buildMessages, diffWords, findGlossaryTerms, markChanges, mockReply, parseModelOutput, toSheetRow, validateFeedback, validateInput, FEEDBACK_MAX_CHARS, MAX_CHARS } from "../src/lib/translate.ts";
 import { DEFAULT_SETTINGS, parseSettings } from "../src/lib/settings.ts";
 import { TtlCache } from "../src/lib/cache.ts";
 
@@ -189,4 +189,37 @@ test("diffWords finds every changed word and skips unchanged ones", () => {
   ]);
   assert.deepEqual(diffWords("pergi ke sana", "gi sana"), [{ from: "pergi ke", to: "gi" }]);
   assert.deepEqual(diffWords("Berapa harga", "berapa harga"), []);
+});
+
+const feedback = {
+  rating: "off",
+  reasons: ["word", "word"],
+  correction: " Demo nok gi mano? ",
+  text: "Awak nak pergi mana?",
+  translation: "Demo nok pergi mano?",
+  dialect: "kelantan",
+};
+
+test("validateFeedback trims and dedupes a valid body", () => {
+  assert.deepEqual(validateFeedback(feedback), { ...feedback, reasons: ["word"], correction: "Demo nok gi mano?" });
+});
+
+test("validateFeedback rejects bad input", () => {
+  for (const bad of [
+    null,
+    { ...feedback, rating: "meh" },
+    { ...feedback, reasons: ["rude"] },
+    { ...feedback, reasons: "word" },
+    { ...feedback, translation: "" },
+    { ...feedback, dialect: "johor" },
+    { ...feedback, correction: "a".repeat(FEEDBACK_MAX_CHARS + 1) },
+  ])
+    assert.ok("error" in validateFeedback(bad), JSON.stringify(bad)?.slice(0, 80));
+});
+
+test("toSheetRow stops user text running as a spreadsheet formula", () => {
+  const row = toSheetRow({ ...feedback, text: "=HYPERLINK(1)", correction: "  @x" });
+  assert.equal(row.text, "'=HYPERLINK(1)");
+  assert.equal(row.correction, "'  @x");
+  assert.equal(row.translation, feedback.translation);
 });

@@ -42,6 +42,10 @@ _Avoid_: Diff, mapping, substitution
 A fixed polite message Kecek returns instead of a Translation. It is used when the input is fully English or attacks race, religion or royalty.
 _Avoid_: Error, block
 
+**Feedback**:
+A user's verdict on one Translation (sounds natural or sounds off), with optional reasons and a corrected version. It is sent to the Owner and is never published.
+_Avoid_: Score (that is a Reviewer's 1–5), review
+
 **3R Content**:
 Content that attacks race, religion or royalty. Kecek refuses it. Other rude content, including swearing, is translated as-is.
 _Avoid_: Hate speech, offensive content, sensitive content

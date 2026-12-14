@@ -64,3 +64,11 @@ export function InfoIcon() {
     </svg>
   );
 }
+
+export function ThumbIcon({ down }: { down?: boolean }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={down ? "M7 13V4H4v9zM7 13l4 8c1.7 0 2.6-1.2 2.4-2.8L13 15h5.2c1.3 0 2.2-1.2 1.9-2.4l-1.7-7c-.2-1-1.1-1.6-2-1.6H7" : "M7 11v9H4v-9zM7 11l4-8c1.7 0 2.6 1.2 2.4 2.8L13 9h5.2c1.3 0 2.2 1.2 1.9 2.4l-1.7 7c-.2 1-1.1 1.6-2 1.6H7"} />
+    </svg>
+  );
+}
