@@ -7,6 +7,11 @@
     { "standard": "Awak nak pergi mana?", "dialect": "Demo nok gi mano?" },
     { "standard": "Saya tak tahu nak makan apa.", "dialect": "Ambo tok tahu nok make gapo." },
     { "standard": "Kenapa awak tak datang semalam?", "dialect": "Bakpo demo tok mari semalam?" },
-    { "standard": "Saya sudah makan.", "dialect": "Ambo make doh." }
+    { "standard": "Saya sudah makan.", "dialect": "Ambo make doh." },
+    { "standard": "Baik budak itu.", "dialect": "Jjughuh budok tu." },
+    { "standard": "Jangan bising!", "dialect": "Jange gege gak!" },
+    { "standard": "Awak pusing kiri.", "dialect": "Demo te kkiri." },
+    { "standard": "Tak sembelih lembu ke?", "dialect": "Tak jemeleh ko?" },
+    { "standard": "Kereta saya tak ada cukai jalan.", "dialect": "Kreta kawe tak dok kota." }
   ]
 }
