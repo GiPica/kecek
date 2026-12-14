@@ -200,3 +200,42 @@ export function markChanges(translation: string, changes: WordChange[]): MarkedP
   if (rest) parts.push({ text: rest });
   return parts;
 }
+
+// Feedback on one Translation (ADR-0006).
+export const REASONS = ["word", "stiff", "meaning", "spelling"] as const;
+export type Reason = (typeof REASONS)[number];
+export const FEEDBACK_MAX_CHARS = MAX_CHARS * 4;
+
+export type Feedback = {
+  rating: "natural" | "off";
+  reasons: Reason[];
+  correction: string;
+  text: string;
+  translation: string;
+  dialect: Dialect;
+};
+
+export function validateFeedback(body: unknown): Feedback | { error: string } {
+  const input = validateInput(body);
+  if ("error" in input) return input;
+  const { rating, reasons, correction, translation } = body as Record<string, unknown>;
+  const fits = (v: unknown): v is string => typeof v === "string" && v.length <= FEEDBACK_MAX_CHARS;
+  if (rating !== "natural" && rating !== "off") return { error: "Unknown rating." };
+  if (!Array.isArray(reasons) || !reasons.every((r) => REASONS.includes(r))) return { error: "Unknown reason." };
+  if (!fits(translation) || translation.trim() === "") return { error: "Translation is required." };
+  if (!fits(correction)) return { error: "Correction is too long." };
+  return { ...input, rating, reasons: [...new Set<Reason>(reasons)], translation, correction: correction.trim() };
+}
+
+// The row goes into a spreadsheet, where a cell that starts like a formula would run.
+export function toSheetRow(f: Feedback) {
+  const cell = (s: string) => (/^\s*[=+\-@]/.test(s) ? `'${s}` : s);
+  return {
+    dialect: f.dialect,
+    rating: f.rating,
+    reasons: f.reasons.join(", "),
+    text: cell(f.text),
+    translation: cell(f.translation),
+    correction: cell(f.correction),
+  };
+}
